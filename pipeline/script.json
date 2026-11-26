@@ -1,0 +1,19 @@
+{
+  "title": "PALE BLUE DOT",
+  "lines": [
+    {"id":1,"text":"Right now, fifteen billion miles away, something is still listening.","gap":0.45,"scene":"starfield","emph":["fifteen","billion","listening."]},
+    {"id":2,"text":"It left Earth in 1977.","gap":0.40,"scene":"archive","emph":["1977."]},
+    {"id":3,"text":"Its computer holds less memory than one photo on your phone.","gap":0.35,"scene":"memory","emph":["less","memory","photo"]},
+    {"id":4,"text":"It transmits with twenty-two watts. A refrigerator bulb.","gap":0.35,"scene":"watts","emph":["twenty-two","watts."]},
+    {"id":5,"text":"What reaches us is a billionth of a billionth of a watt.","gap":0.55,"scene":"decay","emph":["billionth","billionth"]},
+    {"id":6,"text":"And we still hear it.","gap":0.85,"scene":"blip","emph":["still","hear"]},
+    {"id":7,"text":"In 1990, we turned it around for one last look.","gap":0.40,"scene":"turn","emph":["1990,","last","look."]},
+    {"id":8,"text":"Earth was less than a single pixel.","gap":0.90,"scene":"dot","emph":["single","pixel."]},
+    {"id":9,"text":"Carl Sagan called it a pale blue dot.","gap":0.80,"scene":"dotclose","emph":["pale","blue","dot."]},
+    {"id":10,"text":"Every empire. Every war. Everyone you have ever loved.","gap":0.45,"scene":"typo","emph":["empire.","war.","loved."]},
+    {"id":11,"text":"On a mote of dust, suspended in a sunbeam.","gap":0.95,"scene":"typo2","emph":["mote","dust,","sunbeam."]},
+    {"id":12,"text":"Voyager will drift for five billion years.","gap":0.40,"scene":"timeline","emph":["five","billion","years."]},
+    {"id":13,"text":"Long after the Sun is gone, it will still carry a record of who we were.","gap":0.55,"scene":"record","emph":["Sun","gone,","who","we","were."]},
+    {"id":14,"text":"The only thing we built that outlives everything we are.","gap":1.60,"scene":"final","emph":["outlives","everything"]}
+  ]
+}

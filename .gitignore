@@ -1,0 +1,10 @@
+pipeline/build/
+pipeline/seg/
+pipeline/shots/
+pipeline/dl/
+pipeline/voices/
+pipeline/render.html
+pipeline/captions.json
+pipeline/timeline.json
+pipeline/concat.txt
+*.onnx

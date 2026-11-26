@@ -8,3 +8,12 @@ pipeline/captions.json
 pipeline/timeline.json
 pipeline/concat.txt
 *.onnx
+
+# segment 01 — regenerable audio stems (rebuild: pipeline/build.sh <voiceover>)
+youtube-seg1/out/*.wav
+youtube-seg1/pipeline/seg/
+youtube-seg1/pipeline/build/
+youtube-seg1/pipeline/*.wav
+youtube-seg1/pipeline/seg1.html
+# voiceover source is a personal voice asset — keep it out of git
+youtube-seg1/pipeline/source/

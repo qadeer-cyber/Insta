@@ -4,35 +4,22 @@
 html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
 </style></head><body>
 <canvas id="c" width="1920" height="1080"></canvas>
-<script id="fs" type="x-shader">__FS__</script>
 <script>
 const W=1920,H=1080;
 const c=document.getElementById('c'), x=c.getContext('2d',{alpha:false});
 const GLC=document.createElement('canvas'); GLC.width=W; GLC.height=H;
-const gl=GLC.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
-(function(){
- const vs=`#version 300 es\nin vec2 a; void main(){gl_Position=vec4(a,0.,1.);}`;
- function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
-  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;}
- const pr=gl.createProgram();
- gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));
- gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,document.getElementById('fs').textContent));
- gl.linkProgram(pr);
- if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));
- gl.useProgram(pr);
- const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
- gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
- const la=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(la);
- gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
- const U={};['R','T','CP','CT','FOV','SUNA','SUNH','HAZE','EXPO'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
- window.DRAWGL=(o)=>{ gl.viewport(0,0,W,H);
-  gl.uniform2f(U.R,W,H); gl.uniform1f(U.T,o.t||0);
-  gl.uniform3f(U.CP,o.cp[0],o.cp[1],o.cp[2]);
-  gl.uniform3f(U.CT,o.ct[0],o.ct[1],o.ct[2]);
-  gl.uniform1f(U.FOV,o.fov); gl.uniform1f(U.SUNA,o.suna); gl.uniform1f(U.SUNH,o.sunh);
-  gl.uniform1f(U.HAZE,o.haze); gl.uniform1f(U.EXPO,o.expo);
-  gl.drawArrays(gl.TRIANGLES,0,3); gl.finish(); };
-})();
+const GX=GLC.getContext('2d',{alpha:false});
+const IMG=new Image();
+const STRIP=[]; let stripReady=0;
+for(let k=1;k<=5;k++){ const im=new Image();
+ im.onload=()=>{ const cc=document.createElement('canvas'); cc.width=W; cc.height=H;
+  cc.getContext('2d').drawImage(im,0,0,W,H); STRIP[k-1]=cc; stripReady++; };
+ im.src='strip'+k+'.jpg'; }
+window.LOADF=(i)=>new Promise((res,rej)=>{
+ IMG.onload=()=>{ GX.drawImage(IMG,0,0,W,H); res(true); };
+ IMG.onerror=()=>rej(new Error('frame '+i));
+ IMG.src='des/'+String(i+1).padStart(5,'0')+'.jpg';
+});
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const ss=(a,b,t)=>{t=clamp((t-a)/(b-a),0,1);return t*t*(3-2*t);};
 const eo=t=>1-Math.pow(1-clamp(t,0,1),3);
@@ -45,5 +32,6 @@ window.READY=false;
   await document.fonts.load('600 80px NU'); await document.fonts.load('400 60px NU');
   await document.fonts.load('800 70px "Inter Display"'); await document.fonts.load('26px "JetBrains Mono"');
   await document.fonts.ready; }catch(e){}
+ try{ let n=0; while(stripReady<5 && n<200){ await new Promise(r=>setTimeout(r,50)); n++; } }catch(e){}
  window.READY=true; })();
 </script></body></html>

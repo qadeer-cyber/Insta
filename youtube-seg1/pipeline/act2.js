@@ -75,7 +75,8 @@ function filmStrip(t,p,cy){
   x.save(); x.globalAlpha=a;
   x.fillStyle='rgba(14,20,30,.9)'; rr(x,X,yy,fw,fh,8); x.fill();
   rr(x,X,yy,fw,fh,8); x.clip();
-  x.drawImage(COMP, i*140, 0, W-700, H, X, yy, fw, fh);
+  const src=(typeof STRIP!=='undefined'&&STRIP[i])?STRIP[i]:COMP;
+  x.drawImage(src, 180, 0, W-360, H, X, yy, fw, fh);
   x.restore();
   x.save(); x.globalAlpha=a*.5; x.strokeStyle='rgba(180,205,235,.5)'; x.lineWidth=1.2;
   rr(x,X,yy,fw,fh,8); x.stroke(); x.restore();

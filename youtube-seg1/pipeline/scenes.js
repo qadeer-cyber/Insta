@@ -28,15 +28,9 @@ function dustField(t,a){
 }
 function frame(t){
  x.fillStyle='#05070a'; x.fillRect(0,0,W,H);
- const needGL = t<B.a3[0] || t>=B.a4[0];
- let C=null;
- if(needGL){ C=camFor(t); C.t=t; DRAWGL(C); }
-
  if(t<B.collapse[0]){                                   /* ---- ACT 1 : full frame ---- */
-  compose(C,{bloom: C.shot==='A'?0.13:(C.shot==='C'?0.30:0.24)});
+  compose({});
   x.drawImage(COMP,0,0);
-  drawSand(x,t,W,H, C.shot==='D'?1.0:(C.shot==='B'?0.75:0.45));
-  drawCamels(x,t,C,W,H);
   if(t>=8.90) promptLine(t,8.95,11.30,W/2+560,H-118,54,true,ss(8.90,9.25,t));
  }
  else if(t<B.b7[1]||inw(t,'b8')){                       /* ---- ACT 2 : intro + claim ---- */
@@ -47,7 +41,7 @@ function frame(t){
   const rect={x:lerp(0,CARD.x,e), y:lerp(0,CARD.y,e), w:lerp(W,CARD.w,e), h:lerp(H,CARD.h,e)};
   const drift=Math.sin(t*0.45)*7;
   if(e>=1){rect.x+=drift; rect.y+=Math.cos(t*0.38)*5;}
-  compose(C,{bloom:0.22});
+  compose({});
   filmFrame(rect, lerp(0,16,e), e>0.25);
   if(cp>=1){ studioEdges(t); }
   if(inw(t,'b7')||t<B.b8[0]){
@@ -62,7 +56,7 @@ function frame(t){
   }
  }
  else if(inw(t,'b9')){                                  /* ---- first video ---- */
-  compose(C,{bloom:0.20}); studio(t,false);
+  compose({}); studio(t,false);
   const p=pw(t,'b9'), a=fade(t,'b9',0.26,0.26);
   x.globalAlpha=a; filmStrip(t,p,432); x.globalAlpha=1;
   urduC('پہلی ویڈیو',W/2,790,62,INK,600,a);
@@ -114,7 +108,7 @@ function frame(t){
  }
  else {                                                 /* ---- ACT 4 : handoff, ends live ---- */
   const p=pw(t,'a4');
-  compose(C,{bloom:0.24}); studio(t,false);
+  compose({}); studio(t,false);
   const e=eo(clamp(p*1.5,0,1));
   const sc=lerp(0.62,0.84,eio(p));
   const rw=W*sc, rh=H*sc;
@@ -132,3 +126,4 @@ function studioEdges(t){
  x.restore();
 }
 window.SEEK=t=>frame(t);
+window.SEEKF=async(i)=>{ await LOADF(i); frame(i/30); };
